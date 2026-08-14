@@ -55,19 +55,21 @@ variables.tf     region, project_name, droplet_count, droplet_image,
                  droplet_size, ssh_public_key_path, allowed_ssh_ips
 outputs.tf       load_balancer_ip, droplet_ips, droplet_names, test_command
 cloud-init.yaml  template: instala nginx y escribe index.html con ${server_index}
+dev.tfvars       2 droplets s-1vcpu-1gb, prefijo app-dev
+prod.tfvars      3 droplets s-2vcpu-4gb, prefijo app-prod
 ```
 
-> **Nota:** `dev.tfvars` y `prod.tfvars` siguen en la rama pero quedaron
-> desactualizados: definen `droplet_name`, variable que ya no existe en esta demo.
-> Usarlos tal cual falla con `Value for undeclared variable`. Reemplazar esa línea
-> por `project_name` (y opcionalmente `droplet_count`) antes de usarlos.
+Los `.tfvars` de la demo 2 siguen acá, actualizados al nuevo esquema de
+variables: usan `project_name` (ya no existe `droplet_name`) y agregan
+`droplet_count`, así el entorno también define **cuántos** servidores levanta.
 
 ## Correrlo
 
 ```bash
 export DIGITALOCEAN_TOKEN="dop_v1_xxxxxxxx"
 terraform init
-terraform apply
+terraform apply                          # defaults: demo-lb, 2 droplets
+terraform apply -var-file="dev.tfvars"   # o un entorno concreto
 ```
 
 Salida:
