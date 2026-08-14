@@ -19,12 +19,13 @@ resource "digitalocean_ssh_key" "demo" {
 }
 
 resource "digitalocean_droplet" "demo" {
-  image    = var.droplet_image
-  name     = var.droplet_name
-  region   = var.region
-  size     = var.droplet_size
-  tags     = var.tags
-  ssh_keys = [digitalocean_ssh_key.demo.fingerprint]
+  image     = var.droplet_image
+  name      = var.droplet_name
+  region    = var.region
+  size      = var.droplet_size
+  tags      = var.tags
+  ssh_keys  = [digitalocean_ssh_key.demo.fingerprint]
+  user_data = file("${path.module}/cloud-init.yaml")
 }
 
 resource "digitalocean_firewall" "demo" {
@@ -35,6 +36,12 @@ resource "digitalocean_firewall" "demo" {
     protocol         = "tcp"
     port_range       = "22"
     source_addresses = var.allowed_ssh_ips
+  }
+
+  inbound_rule {
+    protocol         = "tcp"
+    port_range       = "80"
+    source_addresses = ["0.0.0.0/0", "::/0"]
   }
 
   outbound_rule {
