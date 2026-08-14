@@ -1,25 +1,29 @@
 variable "region" {
-  description = "Región de DigitalOcean donde se crean los recursos"
+  description = "Región de DigitalOcean"
   type        = string
   default     = "nyc3"
 }
 
-variable "droplet_name" {
-  description = "Nombre del droplet"
+variable "project_name" {
+  description = "Prefijo para nombrar todos los recursos"
   type        = string
-  default     = "demo-iac"
+  default     = "demo-lb"
+}
+
+variable "droplet_count" {
+  description = "Cantidad de droplets detrás del load balancer"
+  type        = number
+  default     = 2
 }
 
 variable "droplet_image" {
-  description = "Imagen base del droplet"
-  type        = string
-  default     = "ubuntu-22-04-x64"
+  type    = string
+  default = "ubuntu-22-04-x64"
 }
 
 variable "droplet_size" {
-  description = "Slug del tamaño del droplet"
-  type        = string
-  default     = "s-1vcpu-1gb"
+  type    = string
+  default = "s-1vcpu-1gb"
 }
 
 variable "ssh_public_key_path" {
@@ -32,10 +36,4 @@ variable "allowed_ssh_ips" {
   description = "IPs con acceso SSH permitido"
   type        = list(string)
   default     = ["0.0.0.0/0", "::/0"]
-}
-
-variable "tags" {
-  description = "Tags aplicados a los recursos"
-  type        = list(string)
-  default     = ["demo", "iac", "terraform"]
 }

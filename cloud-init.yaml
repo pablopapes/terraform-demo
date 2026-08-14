@@ -1,7 +1,19 @@
 #cloud-config
 package_update: true
 packages:
-  - docker.io
+  - nginx
+
+write_files:
+  - path: /var/www/html/index.html
+    content: |
+      <!DOCTYPE html>
+      <html>
+        <head><title>Demo IaC</title></head>
+        <body style="font-family: sans-serif; text-align: center; padding-top: 15vh; background: #0F1117; color: #E6E6E6;">
+          <h1 style="font-size: 5rem; color: #0080FF;">Servidor ${server_index}</h1>
+          <p>Infraestructura como Codigo &middot; Terraform + DigitalOcean</p>
+        </body>
+      </html>
+
 runcmd:
-  - systemctl enable --now docker
-  - docker run -d -p 80:80 nginx
+  - systemctl enable --now nginx
